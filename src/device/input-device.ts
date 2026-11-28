@@ -1,5 +1,6 @@
+import {check} from '@augment-vir/assert';
 import {type SerializedGamepad} from './gamepad/serialized-gamepad.js';
-import {type GamepadInputDeviceKey, InputDeviceKey} from './input-device-key.js';
+import {InputDeviceKey, type NonGamepadInputDeviceKey} from './input-device-key.js';
 import {InputDeviceType} from './input-device-type.js';
 import {
     type DeviceInputValue,
@@ -40,7 +41,7 @@ export type DeviceWrapper<
  */
 export type GamepadDevice = DeviceWrapper<
     InputDeviceType.Gamepad,
-    GamepadInputDeviceKey,
+    number,
     SerializedGamepad,
     GamepadInputValue
 >;
@@ -123,16 +124,20 @@ export const mouseBaseDevice: Readonly<Omit<MouseDevice, 'currentInputs'>> = {
     deviceType: InputDeviceType.Mouse,
 };
 
+const nonGamepadDeviceTypes = {
+    [InputDeviceKey.Keyboard]: InputDeviceType.Keyboard,
+    [InputDeviceKey.Mouse]: InputDeviceType.Mouse,
+} as const satisfies Record<NonGamepadInputDeviceKey, InputDeviceType>;
+
 /**
- * Maps each {@link InputDeviceKey} value to its respective {@link InputDeviceType}.
+ * Gets the {@link InputDeviceType} for the given {@link InputDeviceKey}. Every key other than
+ * keyboard and mouse is a gamepad, including the numeric strings that `Object.keys` returns for
+ * gamepad keys.
  *
  * @category Util
  */
-export const inputDeviceKeyToInputDeviceType = {
-    [InputDeviceKey.Gamepad1]: InputDeviceType.Gamepad,
-    [InputDeviceKey.Gamepad2]: InputDeviceType.Gamepad,
-    [InputDeviceKey.Gamepad3]: InputDeviceType.Gamepad,
-    [InputDeviceKey.Gamepad4]: InputDeviceType.Gamepad,
-    [InputDeviceKey.Keyboard]: InputDeviceType.Keyboard,
-    [InputDeviceKey.Mouse]: InputDeviceType.Mouse,
-} as const satisfies Record<InputDeviceKey, InputDeviceType>;
+export function inputDeviceKeyToInputDeviceType(deviceKey: InputDeviceKey) {
+    return check.hasKey(nonGamepadDeviceTypes, deviceKey)
+        ? nonGamepadDeviceTypes[deviceKey]
+        : InputDeviceType.Gamepad;
+}

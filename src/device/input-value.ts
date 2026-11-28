@@ -1,5 +1,5 @@
 import {type SerializedGamepadInput} from './gamepad/serialized-gamepad.js';
-import {type GamepadInputDeviceKey, type InputDeviceKey} from './input-device-key.js';
+import {type InputDeviceKey} from './input-device-key.js';
 import {type InputDeviceType} from './input-device-type.js';
 
 /**
@@ -80,7 +80,7 @@ export type MouseInputValue = InputValueWrapper<typeof InputDeviceKey.Mouse, Mou
  *
  * @category Internal
  */
-export type GamepadInputValue = InputValueWrapper<GamepadInputDeviceKey, GamepadInputDetails>;
+export type GamepadInputValue = InputValueWrapper<number, GamepadInputDetails>;
 
 /**
  * Input values from any supported device.

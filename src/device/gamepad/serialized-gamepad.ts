@@ -1,6 +1,5 @@
 import {check} from '@augment-vir/assert';
 import {typedObjectFromEntries} from '@augment-vir/common';
-import {type GamepadInputDeviceKey, isGamepadDeviceKey} from '../input-device-key.js';
 import {DeviceInputType, createAxeName, createButtonName} from '../input-names.js';
 import {
     type AllGamepadDeadZoneSettings,
@@ -42,7 +41,8 @@ export type SerializedGamepadInputs = Readonly<{
 export type SerializedGamepad = Readonly<{
     isConnected: boolean;
     gamepadName: string;
-    deviceKey: GamepadInputDeviceKey;
+    /** The gamepad's Gamepad API index. */
+    deviceKey: number;
     /** From the gamepad API itself. */
     mapping: string;
     serialized: true;
@@ -87,7 +87,7 @@ export function serializeGamepadInput({
  *
  * @category Internal
  */
-export type GamepadMap = Partial<Record<GamepadInputDeviceKey, SerializedGamepad>>;
+export type GamepadMap = Record<number, SerializedGamepad>;
 
 /**
  * Serialize a gamepad from a Gamepad API.
@@ -103,10 +103,6 @@ export function serializeGamepad({
     deadZoneSettings: Readonly<AllGamepadDeadZoneSettings>;
     globalDeadZone: number;
 }>): SerializedGamepad {
-    const deviceKey = String(gamepad.index);
-    if (!isGamepadDeviceKey(deviceKey)) {
-        throw new Error(`Tried to serialize gamepad with out-of-bounds index: '${gamepad.index}'`);
-    }
     const gamepadDeadZones = deadZoneSettings[gamepad.id] || {};
     const axes = gamepad.axes.map((value, index) => {
         return serializeGamepadInput({
@@ -141,7 +137,7 @@ export function serializeGamepad({
         buttons,
         isConnected: gamepad.connected,
         gamepadName: gamepad.id,
-        deviceKey,
+        deviceKey: gamepad.index,
         mapping: gamepad.mapping,
         serialized: true,
         timestamp: gamepad.timestamp,
