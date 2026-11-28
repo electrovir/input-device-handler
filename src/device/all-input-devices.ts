@@ -19,12 +19,10 @@ export type GamepadInputDevices = Record<number, GamepadDevice>;
  *
  * @category Internal
  */
-export type AllDevices = Partial<
-    {
-        [InputDeviceKey.Mouse]: MouseDevice;
-        [InputDeviceKey.Keyboard]: KeyboardDevice;
-    } & GamepadInputDevices
->;
+export type AllDevices = {
+    [InputDeviceKey.Mouse]: MouseDevice;
+    [InputDeviceKey.Keyboard]: KeyboardDevice;
+} & GamepadInputDevices;
 
 /**
  * Wraps all serialized gamepads into input device objects.

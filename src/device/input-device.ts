@@ -137,7 +137,7 @@ const nonGamepadDeviceTypes = {
  * @category Util
  */
 export function inputDeviceKeyToInputDeviceType(deviceKey: InputDeviceKey) {
-    return check.hasKey(nonGamepadDeviceTypes, deviceKey)
+    return check.isKeyOf(deviceKey, nonGamepadDeviceTypes)
         ? nonGamepadDeviceTypes[deviceKey]
         : InputDeviceType.Gamepad;
 }

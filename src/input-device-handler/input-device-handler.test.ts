@@ -177,8 +177,8 @@ describe(InputDeviceHandler.constructor.name, () => {
             const devices = instance.readAllDevices();
 
             return [
-                ...getObjectTypedValues(devices[InputDeviceKey.Keyboard]?.currentInputs || {}),
-                ...getObjectTypedValues(devices[InputDeviceKey.Mouse]?.currentInputs || {}),
+                ...getObjectTypedValues(devices[InputDeviceKey.Keyboard].currentInputs),
+                ...getObjectTypedValues(devices[InputDeviceKey.Mouse].currentInputs),
             ].map((input) => `${input.inputName}:${input.inputValue}`);
         }
 
@@ -224,7 +224,7 @@ describe(InputDeviceHandler.constructor.name, () => {
 
         function readHeldKeys() {
             return getObjectTypedKeys(
-                instance.readAllDevices()[InputDeviceKey.Keyboard]?.currentInputs || {},
+                instance.readAllDevices()[InputDeviceKey.Keyboard].currentInputs,
             );
         }
 
